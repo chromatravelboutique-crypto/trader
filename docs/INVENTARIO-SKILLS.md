@@ -1,21 +1,18 @@
-# Inventario de skills, repos y fuentes de datos
+# Inventario de skills — Trading
 
-Fecha: 2026-12-01 · Rama de trabajo en ambos repos: `ccr-d4eaf8be-b94chy` (sin PR, nada en producción hasta fusionar a `main`).
+Fecha: 2026-12-01 · Repo `trader` · PR: https://github.com/chromatravelboutique-crypto/trader/pull/1 (rama `ccr-d4eaf8be-b94chy` → `claude/chroma-crypto-setup-i6OR4`).
+
+Inventario de la agencia de viajes: `chromatravel.online/docs/INVENTARIO-SKILLS.md`.
 
 ---
 
 ## 1. Resumen
 
-| Repo | Skills instaladas | Otros cambios |
-|---|---|---|
-| `trader` | **62** (58 de terceros + 4 propias) | `package.json` con `dukascopy-node`, `.gitignore` para `data/` |
-| `chromatravel.online` | **28** (8 marketing + 16 redes sociales + 4 datos) | — |
-
-Cada repo tiene `.claude/skills/README.md` con origen, commit y licencia de cada skill, y los archivos `LICENSE-*` correspondientes.
+**62 skills** en `.claude/skills/` (58 de terceros + 4 propias), más `dukascopy-node` en `package.json` y `data/` en `.gitignore`. Origen, commit y licencia de cada skill en `.claude/skills/README.md`; licencias en `.claude/skills/LICENSE-*`.
 
 ---
 
-## 2. Instalado en `trader`
+## 2. Instalado
 
 ### 2.1 Skills de terceros
 
@@ -183,21 +180,7 @@ Claude las activa solo cuando pides algo relacionado, o se llaman con `/nombre-d
 
 También disponible sin instalar: plugin `data` de tu cuenta (`data:explore-data`, `data:analyze`, `data:statistical-analysis`, `data:data-visualization`).
 
----
-
-## 3. Instalado en `chromatravel.online`
-
-| Origen (licencia) | Skills |
-|---|---|
-| **coreyhaines31/marketingskills** (MIT) | `cro`, `seo-audit`, `ai-seo`, `schema`, `programmatic-seo`, `copywriting`, `emails`, `conversion-tracking` |
-| **social-media-skills/skills** (MIT) | `brand-profile`, `voice-builder`, `social-strategy`, `content-pillars`, `content-calendar`, `batch-content-plan`, `reels-script`, `carousel-writer`, `hook-writer`, `hashtag-strategy`, `instagram-growth`, `instagram-seo`, `tiktok-script`, `tiktok-growth`, `facebook-strategy`, `ugc-and-influencer` |
-| **Unknown-333/awesome-data-engineering-skills** (Apache 2.0) | `optimizing-sql-queries`, `implementing-data-quality-checks`, `masking-pii-data`, `designing-data-contracts` |
-
-Pendiente para usar las de redes: crear un `brand-profile.md` y `voice.md` **por marca** (Chroma y Fénix).
-
----
-
-## 4. Revisión de seguridad aplicada
+## 3. Revisión de seguridad aplicada
 
 Escaneo de todos los archivos (incluidos scripts) buscando: red, ejecución de comandos, `eval`/`exec`, borrado de archivos, instrucciones ocultas para Claude, caracteres invisibles y comentarios HTML. **No se encontró nada malicioso.**
 
@@ -206,15 +189,15 @@ Cambios hechos al instalar:
 - Quitada la instrucción "Self-Evolving Skill" (Claude reescribiendo la skill solo) de las 5 de terrylica.
 - Excluidos `.git`, `examples/` de timesfm y el PDF/figuras con copyright de `sharpe-ratio-non-iid-corrections`.
 - Movido el comentario de atribución debajo del frontmatter en `backtesting-bias-avoidance` y `stats-test-picker`.
-- No instaladas: `vectorbt-backtest` / `vectorbt-optimize` (leen `.env`, dependen de OpenAlgo), `scheduling-and-queue` (publica vía WoopSocial, de pago).
+- No instaladas: `vectorbt-backtest` / `vectorbt-optimize` (leen `.env`, dependen de OpenAlgo).
 
 Código revisado a mano y legítimo: dashboard de `mt5-robot-tester` (solo 127.0.0.1), `subprocess` para lanzar MT5 o leer memoria del sistema.
 
 ---
 
-## 5. Encontrado y útil, **no instalado**
+## 4. Encontrado y útil, **no instalado**
 
-### 5.1 Trading / futuros
+### 4.1 Trading / futuros
 | Repo | Licencia | Nota |
 |---|---|---|
 | NT-NinjaTrader/mcp-skills | Apache | **Oficial NinjaTrader/Tradovate**: 13 skills (`pretrade-risk`, `contract-intel`, `position-watchdog`, `trade-journal`…). Requiere su MCP (beta) y cuenta |
@@ -228,7 +211,7 @@ Código revisado a mano y legítimo: dashboard de `mt5-robot-tester` (solo 127.0
 | mphinance/alpha-skills | MIT | 229 skills mezcladas |
 | wshobson/agents | MIT | `backtesting-frameworks`, `risk-metrics-calculation` |
 
-### 5.2 Ciencia e ingeniería de datos
+### 4.2 Ciencia e ingeniería de datos
 | Repo | Licencia | Nota |
 |---|---|---|
 | motherduckdb/mcp-server-motherduck | MIT | SQL sobre DuckDB/Parquet locales, gratis |
@@ -240,40 +223,9 @@ Código revisado a mano y legítimo: dashboard de `mt5-robot-tester` (solo 127.0
 | gauss314/skills | MIT | FRED, Alpha Vantage, Finnhub (algunas con API key) |
 
 Ya disponible sin instalar: plugin `data:*` (`data:explore-data`, `data:analyze`, `data:sql-queries`, `data:statistical-analysis`…).
-
-### 5.3 Agencia de viajes (OTA)
-| Repo | Licencia | Nota |
-|---|---|---|
-| bokangsibolla/duffel-mcp | MIT | **Reemplazo de Amadeus Self-Service** (cerrado 17-jul-2026). Duffel cobra por boleto |
-| cmendezs/mcp-cfdi-mx | Apache | Genera y sella CFDI 4.0; timbrado con tu PAC |
-| SAT-CFDI/python-satcfdi | MIT | CFDI, PACs, lista 69B |
-| negm17111995/mcp-server (MAQAMI) | MIT | 3M+ hoteles |
-| mtnrabi/travel-agent-skills | MIT | Paridad de tarifas, alertas, itinerarios |
-| deusyu/google-maps-skill | MIT | Rutas y POIs (API de Google de pago tras cuota gratis) |
-| AgriciDaniel/claude-ads | MIT | Auditoría de Meta/Google Ads |
-| AgriciDaniel/claude-blog | MIT | Guías de destino SEO |
-| mnsmasum62786/was-whatsapp-cloud-mcp | MIT | WhatsApp Business oficial (Meta cobra por plantilla) |
-| nakulben/whatsapp-mcp | MIT | Plantillas WhatsApp |
-| czlonkowski/n8n-skills | MIT | Automatización n8n |
-| lackeyjb/playwright-skill | MIT | Probar el checkout |
-| vercel-labs/agent-browser | Apache | Navegador para agentes |
-| HubSpot/agent-cli-skills | Apache | Solo si cambias a HubSpot |
-| LeadMagic/gtm-skills | MIT | Go-to-market, RevOps |
-
-### 5.4 Redes sociales
-| Repo | Licencia | Nota |
-|---|---|---|
-| oliverames/meta-mcp-server | MIT | Publica en Facebook/Instagram/Threads, Ads, Insights. Necesita token de Meta (gratis) |
-| adelaidasofia/instagram-mcp | MIT | Instagram multi-cuenta |
-| AleemHaider/instagram-mcp | MIT | Instagram, 24 herramientas |
-| openclaudia/openclaudia-skills | MIT | 78 skills de marketing |
-| borghei/Claude-Skills | MIT | `social-content` |
-| charlie947/social-media-skills | MIT | Basadas en tu voz |
-| guyaga/claude-code-social-media-skill | MIT | Requiere upload-post.com (de pago) |
-
 ---
 
-## 6. Fuentes de datos de mercado
+## 5. Fuentes de datos de mercado
 
 | Fuente | Costo | Mercado | Notas |
 |---|---|---|---|
@@ -287,42 +239,36 @@ Ya disponible sin instalar: plugin `data:*` (`data:explore-data`, `data:analyze`
 No existe fuente gratuita verificada de **ticks históricos de futuros CME**.
 
 ---
-
-## 7. Descartado
+## 6. Descartado
 
 | Motivo | Repos |
 |---|---|
-| Sin licencia (no se puede copiar) | ghwmelite-dotcom/claude-skills, ComposioHQ/awesome-claude-skills, openai/skills, proflead/codex-skills-library, standardagents/skills, walidboulanouar/n8n-claude-code-template, tivojn/google-maps-api-skill, hushamQA/mql5-pro-skill, MichelePolo/ClaudeTrading, liteapi-travel/liteapi-travel-skill, marketcalls/vectorbt-backtesting-skills, HyperFrequency/skills, felipekuhn87/ninjatrader-claude-mcp, Nice-Wolf-Studio/databento-mcp-server, moizkamran/ExcursioX, TravelXML/Free-Hotel-Booking-Engine |
-| No existen | tanjim67/Travellanda-XML-Integration, nawf-dev/mq5_skills, DIDA-AI/Dida-Hotel-MCP-Global, Jem-HR/pywa-mcp-server, vasilyu1983/ai-agents-public, schroeder247/ninjatrader-mcp-server, katunet/Dukascopy_mcp_server, drui9/tickterial |
-| Uso no comercial | apljacob/travel-agent (CC BY-NC 4.0) |
-| Abandonados | TravelXML (2016), tate11/traveling y vedici/travel (2018), giuse88/duka (2017) |
+| Sin licencia (no se puede copiar) | ghwmelite-dotcom/claude-skills, hushamQA/mql5-pro-skill, MichelePolo/ClaudeTrading, marketcalls/vectorbt-backtesting-skills, HyperFrequency/skills, felipekuhn87/ninjatrader-claude-mcp, Nice-Wolf-Studio/databento-mcp-server, ComposioHQ/awesome-claude-skills, openai/skills, proflead/codex-skills-library |
+| No existen | nawf-dev/mq5_skills, schroeder247/ninjatrader-mcp-server, katunet/Dukascopy_mcp_server, drui9/tickterial, vasilyu1983/ai-agents-public |
+| Abandonados | giuse88/duka (2017) |
 | Licencia propietaria | databricks/databricks-agent-skills |
-| Duplican tu sistema | dipak24/travel-agency-crm, karamlk/travel-agency, Odoo, stripe/ai (usas Clip) |
-| Scripts del "Modo IA" de Google | URLs rotas, instalaban ~100 skills sin revisar y sobrescribían `CLAUDE.md` |
+| Scripts del "Modo IA" de Google | URLs rotas, instalaban ~100 skills sin revisar en `.claude` y `.codex` |
 
 ---
 
-## 8. Hallazgos importantes y pendientes
+## 7. Pendientes
 
-1. **Amadeus**: `server/services/gds/amadeus.ts` usa credenciales tipo Self-Service. Ese portal cerró el **17-jul-2026**; la búsqueda de vuelos probablemente ya no funciona. Revisar logs de Railway; alternativa: Duffel.
-2. **Perfiles de marca**: crear `brand-profile.md` y `voice.md` para Chroma y Fénix antes de usar las skills de redes.
-3. **MQL5**: compilar y probar en demo el código de las skills propias.
-4. **Dukascopy**: descargar desde tu PC/VPS (bloqueado en la nube).
-5. **Opcionales**: MCP oficial de NinjaTrader (futuros), `metatrader-mcp-server` (MT5), `meta-mcp-server` (publicar en Instagram/Facebook), `mcp-cfdi-mx` (CFDI).
-6. **Fusionar** la rama `ccr-d4eaf8be-b94chy` a `main` en cada repo cuando quieras activarlo.
+1. **MQL5**: compilar y probar en demo el código de las skills propias (`mql5-*`).
+2. **Dukascopy**: descargar desde tu PC/VPS (bloqueado en la nube): `npm install && npm run data:ejemplo:eurusd-m1`.
+3. **Futuros**: abrir cuenta en Databento y usar los $125 de crédito para histórico de CME.
+4. **Opcionales**: MCP oficial de NinjaTrader (futuros), `metatrader-mcp-server` (MT5).
+5. **Fusionar** el PR #1.
 
 ---
 
-## 9. Commits
+## 8. Commits
 
-| Repo | Commit | Contenido |
-|---|---|---|
-| trader | `60e7c5e` | 7 skills ml4t de validación |
-| trader | `f2d15f1` | 3 skills MQL5 propias |
-| trader | `01fcbe8` | 50 skills de trading, quant y datos |
-| trader | `a8bf95d` | Arreglo de frontmatter en 2 skills |
-| trader | `17fe0b3` | `mt5cli` |
-| trader | `8c4b029` | `dukascopy-node` + skill `dukascopy-data` |
-| chromatravel.online | `4eb27fa` | 8 skills de marketing |
-| chromatravel.online | `cd182cc` | 16 skills de redes sociales |
-| chromatravel.online | `2eb27c4` | 4 skills de datos |
+| Commit | Contenido |
+|---|---|
+| `60e7c5e` | 7 skills ml4t de validación |
+| `f2d15f1` | 3 skills MQL5 propias |
+| `01fcbe8` | 50 skills de trading, quant y datos |
+| `a8bf95d` | Arreglo de frontmatter en 2 skills |
+| `17fe0b3` | `mt5cli` |
+| `8c4b029` | `dukascopy-node` + skill `dukascopy-data` |
+| `435b73e`…`517c9c2` | Inventario y referencia en `CLAUDE.md` |
