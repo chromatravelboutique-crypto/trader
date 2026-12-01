@@ -64,6 +64,125 @@ Cada repo tiene `.claude/skills/README.md` con origen, commit y licencia de cada
 - `data/`, `node_modules/` y la caché están en `.gitignore`.
 - **No probado aquí**: la sesión en la nube bloquea `datafeed.dukascopy.com` (403). Ejecutar en tu PC/VPS: `git pull && npm install && npm run data:ejemplo:eurusd-m1`.
 
+### 2.5 Guía: skills de trading y para qué sirve cada una
+
+Claude las activa solo cuando pides algo relacionado, o se llaman con `/nombre-de-la-skill`.
+
+#### MetaTrader 5 / CFDs
+| Skill | Para qué |
+|---|---|
+| `mql-developer` | Programar EAs, indicadores y scripts MQL4/MQL5 |
+| `mql5-ea-architecture` ⭐ | Estructura robusta de un EA |
+| `mql5-risk-engine` ⭐ | Lote por % de riesgo, límites de DD estilo prop firm |
+| `mql5-backtest-lab` ⭐ | Backtest/optimización honestos en el Strategy Tester |
+| `mql5-indicator-patterns` | Patrones para indicadores |
+| `log-reader` | Leer logs/errores de MT5 |
+| `mt5-robot-tester` | Probar muchos EAs en lote (necesita Windows) |
+| `mt5cli` | Exportar datos de tu MT5 a CSV/Parquet/SQLite |
+| `dukascopy-data` ⭐ | Datos gratis de forex, índices CFD, oro, petróleo |
+
+#### Futuros
+| Skill | Para qué |
+|---|---|
+| `futures-position-sizer` | Cuántos contratos operar (ES, NQ, MES, MNQ, GC, CL…) |
+| `ml4t-continuous-futures` | Unir contratos con rollover ajustado |
+| `exchange-session-detector` | Horarios de CME, festivos, horario de verano |
+| `ml4t-calendar-ops` | Calendarios de sesiones |
+| `order-flow-analysis` | Análisis de flujo de órdenes |
+
+#### Riesgo y disciplina
+| Skill | Para qué |
+|---|---|
+| `drawdown-circuit-breaker` | Parar al llegar al límite de pérdida diario/semanal/mensual |
+| `pre-trade-discipline-gate` | Checklist antes de entrar (evita revancha o falta de plan) |
+| `position-sizer` | Tamaño de posición (pensado para acciones) |
+| `kelly-criterion` | Tamaño óptimo por Kelly (pensado para cripto) |
+| `trade-performance-coach` | Revisar tus operaciones y errores de comportamiento |
+
+#### Backtest y validación
+| Skill | Para qué |
+|---|---|
+| `backtest-expert` | Método general de backtesting |
+| `backtesting-bias-avoidance` | Evitar look-ahead, supervivencia y sobreajuste |
+| `overfitting-prevention` | Que la estrategia no funcione solo en el pasado |
+| `monte-carlo-simulation` | Estimar el drawdown real con escenarios |
+| `adaptive-wfo-epoch` | Ventanas de la optimización walk-forward |
+| `ml4t-walk-forward-cv` | Validación con ventanas que avanzan en el tiempo |
+| `ml4t-deflated-sharpe` | Corregir el Sharpe tras probar muchas variantes |
+| `sharpe-ratio-non-iid-corrections` | Saber si el Sharpe es significativo de verdad |
+| `ml4t-cpcv` | Validación cruzada combinatoria |
+| `ml4t-purging-embargo` | Separar bien entrenamiento y prueba |
+| `ml4t-backtest-overfitting` | Corregir por probar muchas hipótesis |
+| `ml4t-cost-model` / `ml4t-transaction-costs` / `slippage-modeling` | Comisiones, spread y slippage |
+| `ml4t-tearsheet` | Reporte de resultados |
+| `ml4t-sensitivity-analysis` | Robustez de los parámetros |
+
+#### Estrategias y mercado
+| Skill | Para qué |
+|---|---|
+| `mean-reversion` | Reversión a la media (Hurst, z-score) |
+| `cointegration-analysis` | Pairs trading |
+| `regime-detection` | Tendencia, rango o alta volatilidad |
+| `volatility-modeling` | GARCH, EWMA |
+| `ml4t-regime-awareness` | Ajustar el riesgo según el régimen |
+
+#### Machine learning para trading
+`ml4t-triple-barrier`, `ml4t-meta-labels`, `ml4t-feature-selection`, `ml4t-data-leakage`, `ml4t-lookahead-bias`, `ml4t-non-stationarity`, `ml4t-drift-detection`, `ml4t-shap-analysis`, `ml4t-survivorship-bias`.
+
+#### Skills de trading que ya tenías en tu cuenta (no están en el repo)
+`eric-trader-pro`, `xauusd-pro-specialist`, `ea-auditor-pro-v2`, `ea-auditor-pro-v3`, `eric-darwinex-zero-system`, `eric-ea-monetizer-mql5-darwinex`, `modo-pro-trading-ia-eas`, `actuario-trader-pro-dev`, `edge-ai-prediccion-auto-adaptacion`, `you-are-a-senior-mql4mql5-developer-and-trading-systems-auditor`, `you-are-executing-a-structured-trading-system-development`.
+
+**Para empezar:** CFDs en MT5 → `mql-developer`, `mql5-risk-engine`, `mt5cli`, `dukascopy-data`, `backtest-expert`. Futuros → `futures-position-sizer`, `ml4t-continuous-futures`, `drawdown-circuit-breaker`, `overfitting-prevention`.
+
+### 2.6 Guía: ciencia e ingeniería de datos para trading
+
+#### Ingeniería de datos (obtener, limpiar, guardar)
+| Paso | Skill | Para qué |
+|---|---|---|
+| Obtener | `mt5cli` | Velas, ticks y operaciones de tu MT5 |
+| | `dukascopy-data` ⭐ | Histórico gratis de forex y CFDs |
+| Revisar | `data-profile` | Primer vistazo: formato, columnas, huecos |
+| | `ml4t-validate-data` | Huecos, precios congelados, atípicos, ticks duplicados |
+| | `implementing-data-quality-checks` | Revisiones automáticas al llegar datos nuevos |
+| Transformar | `ml4t-continuous-futures` | Contratos de futuros sin saltos falsos |
+| | `ml4t-build-bars` | Velas por tiempo, volumen o monto a partir de ticks |
+| | `ml4t-calendar-ops` | Fechas, festivos y zonas horarias |
+| | `exchange-session-detector` | Sesiones Asia/Londres/NY y CME |
+| Guardar | `optimizing-parquet-storage` | Años de ticks en archivos ligeros y rápidos |
+| | `writing-idempotent-transformations` | Repetir una descarga sin duplicar datos |
+
+#### Ciencia de datos (analizar y modelar)
+| Paso | Skill | Para qué |
+|---|---|---|
+| Manipular | `polars` | Millones de velas/ticks muy rápido |
+| Explorar | `exploratory-data-analysis` | Distribuciones, faltantes, posibles fugas |
+| | `stats-test-picker` | Elegir la prueba estadística correcta |
+| Estadística | `statsmodels` | Regresiones, ARIMA, econometría |
+| | `ml4t-stationarity-tests` | ADF, KPSS |
+| | `ml4t-non-stationarity` | Series cuyo comportamiento cambia |
+| | `volatility-modeling` | GARCH, EWMA |
+| | `regime-detection` | Régimen de mercado |
+| Pronóstico | `timesfm-forecasting` | Pronósticos con TimesFM de Google |
+| ML | `scikit-learn` | Clasificación y regresión |
+| | `ml4t-triple-barrier` | Etiquetar operaciones (TP, SL, tiempo) |
+| | `ml4t-meta-labels` | Segundo modelo que filtra señales malas |
+| | `ml4t-feature-selection` | Elegir variables |
+| Evitar errores | `ml4t-data-leakage` / `ml4t-lookahead-bias` | Que el modelo no vea el futuro |
+| | `ml4t-purging-embargo` / `ml4t-walk-forward-cv` / `ml4t-cpcv` | Validación correcta en series de tiempo |
+| Explicar y vigilar | `ml4t-shap-analysis` | Qué variables mueven las predicciones |
+| | `ml4t-drift-detection` | Detectar cuando el modelo deja de funcionar |
+
+#### Flujo típico
+1. **Descargar**: `dukascopy-data` o `mt5cli` (CFDs), Databento (futuros)
+2. **Validar**: `data-profile` + `ml4t-validate-data`
+3. **Preparar**: `ml4t-continuous-futures`, `ml4t-build-bars`
+4. **Guardar**: `optimizing-parquet-storage`
+5. **Analizar**: `polars`, `exploratory-data-analysis`, `statsmodels`
+6. **Modelar**: `ml4t-triple-barrier` + `scikit-learn`, validando con `ml4t-walk-forward-cv`
+7. **Probar la estrategia**: `backtest-expert` + `ml4t-deflated-sharpe`
+
+También disponible sin instalar: plugin `data` de tu cuenta (`data:explore-data`, `data:analyze`, `data:statistical-analysis`, `data:data-visualization`).
+
 ---
 
 ## 3. Instalado en `chromatravel.online`
