@@ -113,3 +113,11 @@ Describe cualquier cambio que quieras hacer y déjalo hacer la review automátic
 4. Corre `/ship` para crear la PR
 
 ¡G-Stack está listo! 🎉
+
+---
+
+## Skills instaladas e inventario
+
+- Inventario completo (qué se instaló, de dónde, licencias, qué se descartó, fuentes de datos y pendientes): `docs/INVENTARIO-SKILLS.md`. Léelo cuando el usuario pregunte por skills, repos, datos de mercado o qué usar para trading/datos.
+- Skills del proyecto: `.claude/skills/` (origen y licencias en `.claude/skills/README.md`).
+- Datos gratis: `npm install` y luego `npm run data:dukascopy -- -i eurusd -from 2024-01-01 -to 2024-02-01 -t m1 -f csv -dir data/raw/dukascopy`. `data/` no se sube a git.
