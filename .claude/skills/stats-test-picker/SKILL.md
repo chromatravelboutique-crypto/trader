@@ -1,13 +1,13 @@
+---
+name: stats-test-picker
+description: Choose the correct statistical test for a comparison, with assumption checks and effect sizes. Use when the user asks which test to use, mentions t-tests, ANOVA, chi-square, A/B test analysis, or wants p-values for a comparison.
+---
+
 <!--
   Imported from: https://github.com/saksham10arora-dotcom/quant-skills
   Source Path: skills/stats-test-picker/SKILL.md
   Curated for awesome-quant-skills
 -->
-
----
-name: stats-test-picker
-description: Choose the correct statistical test for a comparison, with assumption checks and effect sizes. Use when the user asks which test to use, mentions t-tests, ANOVA, chi-square, A/B test analysis, or wants p-values for a comparison.
----
 
 # Stats Test Picker
 

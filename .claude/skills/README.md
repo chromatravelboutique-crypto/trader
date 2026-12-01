@@ -25,6 +25,7 @@ Las skills ml4t están copiadas sin modificaciones. Para actualizar, vuelve a co
 Cambios respecto al original (revisión de seguridad):
 - Eliminada la línea `allowed-tools` del frontmatter: Claude pide permiso antes de usar Bash/Write.
 - Eliminada la instrucción "Self-Evolving Skill" de las skills de terrylica: Claude no debe reescribir skills por su cuenta.
+- En backtesting-bias-avoidance y stats-test-picker el comentario de atribución se movió debajo del frontmatter para que se lea la descripción.
 - Excluidos `.git`, `examples/` de timesfm-forecasting y el PDF/figuras con copyright de sharpe-ratio-non-iid-corrections (el SKILL.md aún los menciona).
 - No incluidas: vectorbt-backtest / vectorbt-optimize (dependen de OpenAlgo y leen `.env`).
 - Los scripts (`scripts/`) son locales; ninguno hace llamadas de red salvo las librerías de datos que el usuario decida usar (yfinance, etc.).

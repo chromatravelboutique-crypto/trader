@@ -1,9 +1,3 @@
-<!--
-  Imported from: https://github.com/quantskills/skill-backtesting-bias-avoidance
-  Source Path: SKILL.md
-  Curated for awesome-quant-skills
--->
-
 ---
 name: backtesting-bias-avoidance
 name_zh: 回测引擎构建与偏差规避
@@ -47,6 +41,12 @@ quantSkills:
   license: GPL-3.0-only
   requires: []
 ---
+
+<!--
+  Imported from: https://github.com/quantskills/skill-backtesting-bias-avoidance
+  Source Path: SKILL.md
+  Curated for awesome-quant-skills
+-->
 
 # Backtesting & Bias Avoidance
 
