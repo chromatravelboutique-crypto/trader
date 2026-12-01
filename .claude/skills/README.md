@@ -29,3 +29,6 @@ Cambios respecto al original (revisión de seguridad):
 - Excluidos `.git`, `examples/` de timesfm-forecasting y el PDF/figuras con copyright de sharpe-ratio-non-iid-corrections (el SKILL.md aún los menciona).
 - No incluidas: vectorbt-backtest / vectorbt-optimize (dependen de OpenAlgo y leen `.env`).
 - Los scripts (`scripts/`) son locales; ninguno hace llamadas de red salvo las librerías de datos que el usuario decida usar (yfinance, etc.).
+| mt5cli | [dceoy/mt5cli](https://github.com/dceoy/mt5cli) @ 7347979 | MIT (LICENSE-mt5cli) |
+
+mt5cli exporta velas, ticks, símbolos y operaciones de MetaTrader 5 a CSV/Parquet/SQLite. Requiere Windows + MT5 (`pip install -U "mt5cli[parquet]" MetaTrader5`). Usa variables de entorno `MT5_LOGIN`/`MT5_PASSWORD`/`MT5_SERVER`, nunca la contraseña en la línea de comandos.
