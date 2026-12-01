@@ -1,0 +1,13 @@
+{
+  "name": "trader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data:dukascopy": "dukascopy-node",
+    "data:ejemplo:eurusd-m1": "dukascopy-node -i eurusd -from 2024-01-01 -to 2024-12-31 -t m1 -v -f csv -dir data/raw/dukascopy -ch -chpath data/.dukascopy-cache",
+    "data:ejemplo:xauusd-tick": "dukascopy-node -i xauusd -from 2024-06-03 -to 2024-06-04 -t tick -v -f csv -dir data/raw/dukascopy -ch -chpath data/.dukascopy-cache"
+  },
+  "dependencies": {
+    "dukascopy-node": "1.51.1"
+  }
+}
